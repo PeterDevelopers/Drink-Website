@@ -344,6 +344,19 @@
               </div>
             </div>
 
+            <!-- Sugar Option selector -->
+            <div class="mb-4">
+              <label class="block text-xs font-bold uppercase tracking-wider text-soy mb-2">Sugar Option</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectSoyaOption('With Sugar')" class="soya-option-btn active border-2 border-forest bg-forest text-cream rounded-xl py-2 px-3 text-xs font-semibold transition cursor-pointer" data-option="With Sugar">
+                  With Sugar
+                </button>
+                <button type="button" onclick="selectSoyaOption('Sugar-Free')" class="soya-option-btn border-2 border-sand bg-white text-forest rounded-xl py-2 px-3 text-xs font-semibold hover:border-forest/40 transition cursor-pointer" data-option="Sugar-Free">
+                  Sugar-Free
+                </button>
+              </div>
+            </div>
+
             <!-- Honey Add-on Toggle -->
             <label class="flex items-center justify-between bg-honeyLight/80 border border-honey/40 rounded-xl p-3 mb-5 cursor-pointer select-none">
               <div class="flex items-center gap-2">
@@ -683,6 +696,7 @@
       soya: { size: '35cl', price: 2000 },
       coconut: { size: '35cl', price: 2000 }
     };
+    let selectedSoyaOption = 'With Sugar';
 
     let cart = [];
     let selectedRating = 5;
@@ -908,6 +922,19 @@
       });
     }
 
+    function selectSoyaOption(option) {
+      selectedSoyaOption = option;
+      document.querySelectorAll('.soya-option-btn').forEach(btn => {
+        if (btn.getAttribute('data-option') === option) {
+          btn.classList.add('border-forest', 'bg-forest', 'text-cream');
+          btn.classList.remove('border-sand', 'bg-white', 'text-forest');
+        } else {
+          btn.classList.remove('border-forest', 'bg-forest', 'text-cream');
+          btn.classList.add('border-sand', 'bg-white', 'text-forest');
+        }
+      });
+    }
+
     function toggleGiftFields() {
       const isGift = document.getElementById('gift-toggle').checked;
       const giftFields = document.getElementById('gift-fields');
@@ -944,12 +971,15 @@
       const honeyCheckbox = document.getElementById('honey-' + productKey);
       const addHoney = honeyCheckbox ? honeyCheckbox.checked : false;
 
-      const id = `${productKey}-${size}`;
+      const optionLabel = productKey === 'soya' ? `, ${selectedSoyaOption}` : '';
+      const optionKey = productKey === 'soya' ? `-${selectedSoyaOption.toLowerCase().replace(/\s+/g, '-')}` : '';
+      const id = `${productKey}-${size}${optionKey}`;
+      const itemName = `${productName} (${size}${optionLabel})`;
       const existing = cart.find(item => item.id === id);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id, name: `${productName} (${size})`, price, qty: 1 });
+        cart.push({ id, name: itemName, price, qty: 1 });
       }
 
       if (addHoney) {
@@ -965,7 +995,7 @@
         openCart();
         showToast('Added as a gift for your friend');
       } else {
-        showToast(`${productName} (${size}) added to cart`);
+        showToast(`${itemName} added to cart`);
       }
     }
 
