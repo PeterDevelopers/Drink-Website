@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coco Soya Creamy — Fresh Soya Milk, Coconut Drink &amp; Pure Honey</title>
+  <title>Coco Soya Creamy — Exclusive First Tasting Batch | Jan 1 Delivery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -31,30 +31,76 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    .cart-drawer {
-      transition: transform 0.3s ease-in-out;
+    .cart-drawer { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .cart-overlay { transition: opacity 0.3s ease-in-out; }
+
+    /* Subtle scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .cart-overlay {
-      transition: opacity 0.3s ease-in-out;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle floating badge & pulse */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Product card hover lift */
+    .drink-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .drink-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(30, 58, 43, 0.14);
     }
   </style>
 </head>
 <body class="bg-cream text-forest font-sans antialiased">
 
+  <!-- Top Urgency Announcement Bar -->
+  <div class="bg-forest text-cream text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1.5 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-honey pulse-dot"></span>
+        Exclusive First Tasting Batch
+      </span>
+      <span class="text-cream/60 hidden sm:inline">|</span>
+      <span class="text-cream/90">Pre-orders close <strong>Dec 31</strong> &bull; Fresh delivery on <strong>Jan 1</strong></span>
+      <span id="nav-countdown" class="bg-honey text-forest font-bold px-2 py-0.5 rounded-md text-[11px] ml-1"></span>
+    </div>
+  </div>
+
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2">
-        <span class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-lg">C</span>
-        <span class="font-serif font-bold text-xl tracking-tight text-forest">Coco Soya Creamy</span>
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-lg">O</span>
+        <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-forest">Ozioma &amp; Peter</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest/80">
-        <a href="#menu" class="hover:text-forest transition">Menu</a>
-        <a href="#gift" class="hover:text-forest transition">Buy for a Friend</a>
+        <a href="#story" class="hover:text-forest transition">Our Story</a>
+        <a href="#how-it-works" class="hover:text-forest transition">Tasting Batch</a>
+        <a href="#menu" class="hover:text-forest transition">Order</a>
         <a href="#reviews" class="hover:text-forest transition">Reviews</a>
-        <a href="#how-to-order" class="hover:text-forest transition">How to Order</a>
-        <a href="#payment" class="hover:text-forest transition">Payment Info</a>
+        <a href="#payment" class="hover:text-forest transition">Payment</a>
       </nav>
 
       <button id="open-cart-btn" class="relative inline-flex items-center gap-2 bg-forest text-cream px-4 py-2 rounded-full text-sm font-semibold hover:bg-forestLight transition cursor-pointer">
@@ -67,47 +113,62 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="relative overflow-hidden py-16 sm:py-24">
+  <!-- HERO SECTION -->
+  <section id="top" class="relative overflow-hidden py-14 sm:py-22">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
       <div>
-        <span class="inline-block bg-honeyLight text-soy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
-          100% Natural &bull; Freshly Made
+        <span class="inline-flex items-center gap-1.5 bg-honeyLight text-soy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+          &#10024; First Tasting Batch &bull; Limited Spots
         </span>
         <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight text-forest mb-5">
-          Rich, Creamy Soya Milk &amp; Pure Coconut Drink.
+          Pure, Creamy, Homemade Goodness. Delivered Fresh.
         </h1>
-        <p class="text-base sm:text-lg text-forest/75 mb-8 max-w-lg leading-relaxed">
-          Crafted fresh with wholesome ingredients. Enjoy them naturally unsweetened, pair with our pure raw honey add-on, or surprise someone special with a fresh delivery.
+        <p class="text-base sm:text-lg text-forest/75 mb-7 max-w-lg leading-relaxed">
+          Healthy coconut drinks and soya milk with zero preservatives. Join our exclusive first tasting batch&mdash;deliveries go out <strong>January 1</strong>.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#menu" class="bg-forest text-cream px-6 py-3 rounded-full font-semibold text-sm hover:bg-forestLight transition">
-            Shop Drinks
+
+        <!-- Live Countdown Cards -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mb-7">
+          <div class="bg-white border border-sand rounded-xl py-2.5 px-2 text-center shadow-sm">
+            <p id="cd-days" class="font-bold text-xl sm:text-2xl text-forest leading-none">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-soy mt-1">Days</p>
+          </div>
+          <div class="bg-white border border-sand rounded-xl py-2.5 px-2 text-center shadow-sm">
+            <p id="cd-hours" class="font-bold text-xl sm:text-2xl text-forest leading-none">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-soy mt-1">Hrs</p>
+          </div>
+          <div class="bg-white border border-sand rounded-xl py-2.5 px-2 text-center shadow-sm">
+            <p id="cd-mins" class="font-bold text-xl sm:text-2xl text-forest leading-none">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-soy mt-1">Mins</p>
+          </div>
+          <div class="bg-white border border-sand rounded-xl py-2.5 px-2 text-center shadow-sm">
+            <p id="cd-secs" class="font-bold text-xl sm:text-2xl text-honey leading-none">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-soy mt-1">Secs</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#menu" class="bg-forest text-cream px-7 py-3.5 rounded-full font-bold text-sm hover:bg-forestLight transition shadow-sm">
+            Reserve My Bottles
           </a>
-          <button type="button" onclick="startGiftOrder()" class="bg-honey text-forest px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition cursor-pointer">
-            Buy for a Friend &#127873;
+          <button type="button" onclick="startGiftOrder()" class="bg-honey text-forest px-6 py-3.5 rounded-full font-bold text-sm hover:opacity-90 transition cursor-pointer">
+            &#127873; Buy for a Friend
           </button>
-          <a href="#payment" class="border border-forest/30 text-forest px-6 py-3 rounded-full font-semibold text-sm hover:bg-sand transition">
-            Payment Details
-          </a>
         </div>
-        <div class="mt-6 flex items-center gap-2 text-xs font-medium text-soy">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>No payment on delivery &mdash; bank transfer validates every order.</span>
-        </div>
+        <p class="mt-3 text-xs font-semibold text-soy">
+          &#9200; Pre-orders close December 31 &bull; No payment on delivery (bank transfer validates order)
+        </p>
       </div>
 
-      <div class="bg-sand/70 rounded-3xl p-8 sm:p-10 border border-sand relative">
+      <div class="bg-sand/70 rounded-3xl p-7 sm:p-9 border border-sand relative">
         <div class="grid grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand animate-float">
             <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-xl mb-3">&#129371;</div>
             <h3 class="font-serif font-bold text-lg text-forest">Soya Milk</h3>
             <p class="text-xs text-forest/65 mt-1">35cl: &#8358;2,000<br />50cl: &#8358;3,000</p>
             <div class="flex items-center gap-1 mt-2 text-xs font-semibold text-honey">
               <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="text-forest/60 font-normal" id="hero-rating-soya">4.9</span>
+              <span class="text-forest/60 font-normal" id="hero-rating-soya">5.0</span>
             </div>
           </div>
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand mt-6">
@@ -124,8 +185,8 @@
           <div class="flex items-center gap-3">
             <span class="text-2xl">&#127855;</span>
             <div>
-              <h4 class="font-bold text-sm text-forest">Pure Honey Add-On</h4>
-              <p class="text-xs text-soy">Natural raw honey</p>
+              <h4 class="font-bold text-sm text-forest">Pure Raw Honey Add-On</h4>
+              <p class="text-xs text-soy">Natural sweetener option</p>
             </div>
           </div>
           <span class="font-bold text-forest text-sm">&#8358;5,000</span>
@@ -134,17 +195,125 @@
     </div>
   </section>
 
-  <!-- Product Menu -->
-  <section id="menu" class="py-16 bg-white border-y border-sand">
+  <!-- OUR STORY & BENEFITS -->
+  <section id="story" class="py-16 bg-white border-y border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 reveal">
+        <span class="inline-block bg-honeyLight text-soy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          Our Story
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-4">
+          Why Everyone Is Talking About Ozioma&rsquo;s Drinks
+        </h2>
+        <div class="space-y-4 text-forest/80 text-sm sm:text-base leading-relaxed">
+          <p>
+            One sip was all it took. Ozioma makes rich, nutritious coconut drinks and soya milk from scratch. When wellness advocate and business strategist Peter tasted his first bottle, he was completely amazed&mdash;and he wasn&rsquo;t the only one. Everyone who has tried them agrees: they are exceptional.
+          </p>
+          <p>
+            Now, Ozioma and Peter are teaming up to bring these fresh, natural drinks to more families and event planners.
+          </p>
+        </div>
+      </div>
+
+      <!-- BENEFITS: Quick to scan -->
+      <div class="lg:col-span-5 reveal">
+        <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-sand">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest mb-5">What Makes Every Bottle Special?</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-honeyLight text-forest flex items-center justify-center shrink-0 text-sm">&#127807;</span>
+              <div>
+                <h4 class="font-bold text-sm text-forest">100% Natural</h4>
+                <p class="text-xs text-forest/70 mt-0.5">Real, wholesome ingredients you can actually taste.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-honeyLight text-forest flex items-center justify-center shrink-0 text-sm">&#128683;</span>
+              <div>
+                <h4 class="font-bold text-sm text-forest">Zero Preservatives</h4>
+                <p class="text-xs text-forest/70 mt-0.5">Nothing artificial. Ever.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-honeyLight text-forest flex items-center justify-center shrink-0 text-sm">&#10052;&#65039;</span>
+              <div>
+                <h4 class="font-bold text-sm text-forest">Always Fresh</h4>
+                <p class="text-xs text-forest/70 mt-0.5">Made in small batches right before delivery so every bottle arrives at its best.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS & VIP PERK -->
+  <section id="how-it-works" class="py-16 bg-cream border-b border-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">Our Fresh Menu</h2>
-        <p class="text-forest/70 text-sm sm:text-base">Choose your bottle size, toggle the honey add-on if you like it sweet, and add directly to your cart.</p>
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block bg-honeyLight text-soy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          How It Works
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+          Be Part of Our Exclusive Tasting Batch
+        </h2>
+        <p class="text-forest/75 text-sm sm:text-base">
+          Before our big official launch, we&rsquo;re opening a limited batch so you can experience the taste first-hand and share your feedback.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-2xl border border-sand reveal">
+          <span class="inline-flex w-9 h-9 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">1</span>
+          <h3 class="font-bold text-lg text-forest mb-1">Lock In Your Spot</h3>
+          <p class="text-sm text-forest/70">Place your order on or before <strong>December 31</strong>. Bank transfer validates every order (no payment on delivery).</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-sand reveal">
+          <span class="inline-flex w-9 h-9 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">2</span>
+          <h3 class="font-bold text-lg text-forest mb-1">Jan 1 Fresh Delivery</h3>
+          <p class="text-sm text-forest/70">Receive your fresh delivery on <strong>January 1</strong>&mdash;the perfect healthy start to the new year.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-sand reveal">
+          <span class="inline-flex w-9 h-9 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">3</span>
+          <h3 class="font-bold text-lg text-forest mb-1">Enjoy &amp; Tell Us What You Think</h3>
+          <p class="text-sm text-forest/70">Share your review right on this page. Your feedback helps shape what comes next!</p>
+        </div>
+      </div>
+
+      <!-- VIP Insider Perk -->
+      <div class="bg-honeyLight border border-honey/40 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+        <div class="flex items-start gap-4">
+          <span class="text-3xl shrink-0">&#127873;</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-soy">Insider Perk</span>
+            <p class="text-sm sm:text-base font-medium text-forest mt-1 leading-relaxed">
+              Everyone who orders in this tasting phase gets an <strong>exclusive VIP invite to our grand relaunch</strong>&mdash;where we&rsquo;ll finally reveal our official brand name!
+            </p>
+          </div>
+        </div>
+        <a href="#menu" class="shrink-0 bg-forest text-cream px-6 py-3 rounded-full font-bold text-sm hover:bg-forestLight transition">
+          Claim My Spot
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER / MENU SECTION -->
+  <section id="menu" class="py-16 bg-white border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block bg-honeyLight text-soy text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          &#9200; Orders Close Dec 31
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">Ready to Taste the Difference?</h2>
+        <p class="text-forest/70 text-sm sm:text-base">
+          Start the new year fresh. Remember: all orders must be placed on or before <strong>December 31</strong> for our <strong>January 1</strong> delivery.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Product 1: Soya Milk -->
-        <div class="bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between">
+        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-40 rounded-2xl bg-sand/70 flex items-center justify-center text-5xl mb-5">
               &#129371;
@@ -153,10 +322,10 @@
               <h3 class="font-serif text-2xl font-bold text-forest">Fresh Soya Milk</h3>
               <a href="#reviews" onclick="filterReviews('Fresh Soya Milk')" class="text-xs font-bold text-forest flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-sand hover:border-honey transition">
                 <span class="text-honey">&#9733;</span>
-                <span id="avg-soya">4.9</span>
+                <span id="avg-soya">5.0</span>
               </a>
             </div>
-            <p class="text-sm text-forest/70 mt-1 mb-4">Smooth, creamy, plant-based soya milk prepared fresh with no preservatives.</p>
+            <p class="text-sm text-forest/70 mt-1 mb-4">Smooth, creamy, plant-based soya milk prepared from scratch with zero preservatives.</p>
 
             <!-- Size selector -->
             <div class="mb-4">
@@ -183,7 +352,7 @@
 
           <div class="space-y-2">
             <button type="button" onclick="addDrinkToCart('soya', 'Fresh Soya Milk', false)" class="w-full bg-forest text-cream py-3 rounded-xl font-semibold text-sm hover:bg-forestLight transition cursor-pointer">
-              Add to Cart
+              Order Now Before Dec 31
             </button>
             <button type="button" onclick="addDrinkToCart('soya', 'Fresh Soya Milk', true)" class="w-full bg-white border border-forest/20 text-forest py-2.5 rounded-xl font-semibold text-xs hover:bg-sand transition cursor-pointer">
               &#127873; Buy for a Friend
@@ -192,7 +361,7 @@
         </div>
 
         <!-- Product 2: Coconut Drink -->
-        <div class="bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between">
+        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-40 rounded-2xl bg-sand/70 flex items-center justify-center text-5xl mb-5">
               &#129381;
@@ -204,7 +373,7 @@
                 <span id="avg-coconut">5.0</span>
               </a>
             </div>
-            <p class="text-sm text-forest/70 mt-1 mb-4">Naturally refreshing and richly pressed coconut milk drink, served chilled.</p>
+            <p class="text-sm text-forest/70 mt-1 mb-4">Naturally refreshing and richly pressed coconut milk drink, made fresh in small batches.</p>
 
             <!-- Size selector -->
             <div class="mb-4">
@@ -231,7 +400,7 @@
 
           <div class="space-y-2">
             <button type="button" onclick="addDrinkToCart('coconut', 'Pure Coconut Drink', false)" class="w-full bg-forest text-cream py-3 rounded-xl font-semibold text-sm hover:bg-forestLight transition cursor-pointer">
-              Add to Cart
+              Order Now Before Dec 31
             </button>
             <button type="button" onclick="addDrinkToCart('coconut', 'Pure Coconut Drink', true)" class="w-full bg-white border border-forest/20 text-forest py-2.5 rounded-xl font-semibold text-xs hover:bg-sand transition cursor-pointer">
               &#127873; Buy for a Friend
@@ -240,7 +409,7 @@
         </div>
 
         <!-- Product 3: Standalone Honey -->
-        <div class="bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between">
+        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-40 rounded-2xl bg-honeyLight flex items-center justify-center text-5xl mb-5">
               &#127855;
@@ -249,7 +418,7 @@
               <h3 class="font-serif text-2xl font-bold text-forest">Pure Raw Honey</h3>
               <a href="#reviews" onclick="filterReviews('Pure Raw Honey')" class="text-xs font-bold text-forest flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-sand hover:border-honey transition">
                 <span class="text-honey">&#9733;</span>
-                <span id="avg-honey">4.8</span>
+                <span id="avg-honey">5.0</span>
               </a>
             </div>
             <p class="text-sm text-forest/70 mt-1 mb-4">100% pure natural honey. Perfect as a sweetener add-on for your soya milk or coconut drink.</p>
@@ -275,38 +444,18 @@
     </div>
   </section>
 
-  <!-- Buy for a Friend Highlight Banner -->
-  <section id="gift" class="py-14 bg-honeyLight/60 border-b border-sand">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-      <div class="max-w-xl">
-        <span class="inline-block bg-honey text-forest text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-          &#127873; Gift a Bottle
-        </span>
-        <h2 class="font-serif text-3xl font-bold text-forest mb-3">Buy for a Friend</h2>
-        <p class="text-sm sm:text-base text-forest/75 leading-relaxed">
-          Thinking of someone? Send fresh Soya Milk, chilled Coconut Drink, or Pure Raw Honey straight to their doorstep with a personal note. Just toggle <strong>&ldquo;Buy for a Friend&rdquo;</strong> at checkout and enter their delivery details.
-        </p>
-      </div>
-      <div class="shrink-0">
-        <button type="button" onclick="startGiftOrder()" class="bg-forest text-cream px-7 py-3.5 rounded-full font-bold text-sm hover:bg-forestLight transition cursor-pointer shadow-sm">
-          Start a Gift Order
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Reviews & Ratings -->
-  <section id="reviews" class="py-16 bg-white border-b border-sand">
+  <!-- CUSTOMER REVIEWS & FEEDBACK -->
+  <section id="reviews" class="py-16 bg-cream border-b border-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
         <div>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-2">Customer Reviews &amp; Ratings</h2>
-          <p class="text-forest/70 text-sm sm:text-base">See what customers love about our fresh drinks or leave your own rating.</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-2">Early Taster Reviews &amp; Ratings</h2>
+          <p class="text-forest/70 text-sm sm:text-base">Your feedback helps shape what comes next for our grand relaunch.</p>
         </div>
-        <div class="bg-cream border border-sand rounded-2xl px-5 py-3 flex items-center gap-3 self-start md:self-auto">
-          <span class="text-3xl font-bold text-forest" id="overall-rating">4.9</span>
+        <div class="bg-white border border-sand rounded-2xl px-5 py-3 flex items-center gap-3 self-start md:self-auto">
+          <span class="text-3xl font-bold text-forest" id="overall-rating">5.0</span>
           <div>
-            <div class="text-honey text-sm leading-none" id="overall-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="text-honey text-sm leading-none">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="text-xs text-forest/65 mt-1"><span id="review-count">3</span> customer reviews</p>
           </div>
         </div>
@@ -321,24 +470,22 @@
       </div>
 
       <!-- Reviews Grid -->
-      <div id="reviews-list" class="grid md:grid-cols-3 gap-6 mb-12">
-        <!-- Populated by JS -->
-      </div>
+      <div id="reviews-list" class="grid md:grid-cols-3 gap-6 mb-12"></div>
 
       <!-- Submit a Review Form -->
-      <div class="max-w-2xl mx-auto bg-cream rounded-3xl p-6 sm:p-8 border border-sand">
-        <h3 class="font-serif text-2xl font-bold text-forest mb-1">Leave a Review</h3>
-        <p class="text-xs text-forest/65 mb-5">Tried our Soya Milk, Coconut Drink, or Honey? Share your rating below.</p>
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-sand reveal">
+        <h3 class="font-serif text-2xl font-bold text-forest mb-1">Tell Us What You Think</h3>
+        <p class="text-xs text-forest/65 mb-5">Tasted our Soya Milk, Coconut Drink, or Honey? Leave your rating below.</p>
 
         <form id="review-form" onsubmit="submitReview(event)" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-soy mb-1.5">Your Name</label>
-              <input type="text" id="rev-name" required placeholder="e.g. Tunde A." class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
+              <input type="text" id="rev-name" required placeholder="e.g. Tunde A." class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/50 text-sm focus:outline-none focus:border-forest" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-soy mb-1.5">Product</label>
-              <select id="rev-product" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
+              <select id="rev-product" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/50 text-sm focus:outline-none focus:border-forest">
                 <option value="Fresh Soya Milk">Fresh Soya Milk</option>
                 <option value="Pure Coconut Drink">Pure Coconut Drink</option>
                 <option value="Pure Raw Honey">Pure Raw Honey</option>
@@ -359,8 +506,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-soy mb-1.5">Your Review</label>
-            <textarea id="rev-comment" rows="3" required placeholder="Tell us what you loved about the taste or delivery..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
+            <label class="block text-xs font-bold uppercase tracking-wider text-soy mb-1.5">Your Feedback</label>
+            <textarea id="rev-comment" rows="3" required placeholder="Share your experience with the taste or delivery..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/50 text-sm focus:outline-none focus:border-forest"></textarea>
           </div>
 
           <button type="submit" class="bg-forest text-cream px-6 py-3 rounded-xl font-bold text-sm hover:bg-forestLight transition cursor-pointer">
@@ -371,42 +518,14 @@
     </div>
   </section>
 
-  <!-- How to Order -->
-  <section id="how-to-order" class="py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="font-serif text-3xl font-bold text-forest mb-2">How to Order</h2>
-        <p class="text-forest/70 text-sm sm:text-base">Simple, fast, and confirmed right on WhatsApp.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-sand">
-          <span class="inline-flex w-8 h-8 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">1</span>
-          <h3 class="font-bold text-lg text-forest mb-1">Choose Your Drinks</h3>
-          <p class="text-sm text-forest/70">Pick your preferred size (35cl or 50cl) for Soya Milk and Coconut Drink, plus optional Pure Honey &mdash; for yourself or a friend.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-sand">
-          <span class="inline-flex w-8 h-8 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">2</span>
-          <h3 class="font-bold text-lg text-forest mb-1">Transfer to Validate</h3>
-          <p class="text-sm text-forest/70">Send your exact order total to our Opay account. <strong>No payment on delivery</strong> &mdash; payment validates your order.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-sand">
-          <span class="inline-flex w-8 h-8 rounded-full bg-forest text-cream items-center justify-center font-bold text-sm mb-3">3</span>
-          <h3 class="font-bold text-lg text-forest mb-1">Send Receipt on WhatsApp</h3>
-          <p class="text-sm text-forest/70">Tap the checkout button to send your order summary and payment proof straight to our WhatsApp.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Payment Details Banner -->
-  <section id="payment" class="py-12 pb-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+  <!-- PAYMENT DETAILS BANNER -->
+  <section id="payment" class="py-14 pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal">
       <div class="bg-forest text-cream rounded-3xl p-8 sm:p-10 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <span class="inline-block bg-honey text-forest text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
-              Required Before Dispatch
+              Required to Lock In Your Spot
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold">Payment Account Details</h2>
           </div>
@@ -416,7 +535,7 @@
         </div>
 
         <p class="text-cream/80 text-sm mb-6">
-          Kindly make your transfer before dispatch. <strong>Payment validates your order.</strong>
+          Kindly make your transfer on or before <strong>December 31</strong>. <strong>Payment validates your order</strong> for January 1 delivery.
         </p>
 
         <div class="bg-white/10 border border-white/15 rounded-2xl p-5 grid sm:grid-cols-3 gap-4 mb-6">
@@ -439,16 +558,21 @@
           </div>
         </div>
 
-        <a href="https://wa.me/2348109089765" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-honey text-forest font-bold text-sm px-6 py-3 rounded-full hover:opacity-90 transition">
-          <span>Chat on WhatsApp (08109089765)</span>
-        </a>
+        <div class="flex flex-wrap gap-3">
+          <a href="#menu" class="inline-flex items-center gap-2 bg-honey text-forest font-bold text-sm px-6 py-3 rounded-full hover:opacity-90 transition">
+            Order Now Before Dec 31
+          </a>
+          <a href="https://wa.me/2348109089765" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/30 text-cream font-semibold text-sm px-6 py-3 rounded-full hover:bg-white/10 transition">
+            WhatsApp: 08109089765
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="border-t border-sand py-8 text-center text-xs text-forest/60">
-    <p>&copy; 2026 Coco Soya Creamy. All rights reserved. &bull; WhatsApp: +234 810 908 9765</p>
+    <p>&copy; 2026 Ozioma &amp; Peter &bull; Exclusive First Tasting Batch &bull; WhatsApp: +234 810 908 9765</p>
   </footer>
 
   <!-- Cart Slide-Over Overlay -->
@@ -457,7 +581,10 @@
   <!-- Cart Drawer -->
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full cart-drawer flex flex-col">
     <div class="p-5 border-b border-sand flex items-center justify-between bg-white">
-      <h2 class="font-serif text-xl font-bold text-forest">Your Order</h2>
+      <div>
+        <h2 class="font-serif text-xl font-bold text-forest">Your Tasting Batch Order</h2>
+        <p class="text-[11px] text-soy font-medium">Delivery: January 1 &bull; VIP Relaunch Invite Included</p>
+      </div>
       <button type="button" onclick="closeCart()" class="p-2 rounded-full hover:bg-sand transition cursor-pointer" aria-label="Close cart">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -466,9 +593,7 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-5 space-y-4">
-      <div id="cart-items-container" class="space-y-3">
-        <!-- Populated by JS -->
-      </div>
+      <div id="cart-items-container" class="space-y-3"></div>
 
       <!-- Delivery & Checkout Form -->
       <div id="checkout-form-section" class="pt-4 border-t border-sand hidden">
@@ -478,7 +603,7 @@
             <span class="text-lg">&#127873;</span>
             <div>
               <p class="text-sm font-bold text-forest">Buy for a Friend</p>
-              <p class="text-[11px] text-soy">Send this order as a gift with a note</p>
+              <p class="text-[11px] text-soy">Send this Jan 1 tasting batch as a gift</p>
             </div>
           </div>
           <input type="checkbox" id="gift-toggle" onchange="toggleGiftFields()" class="w-4 h-4 accent-forest rounded" />
@@ -505,7 +630,7 @@
         <!-- Bank Payment Box inside Cart -->
         <div class="mt-4 bg-white border border-sand rounded-2xl p-4">
           <p class="text-xs font-bold uppercase tracking-wider text-soy mb-1">No Payment on Delivery</p>
-          <p class="text-xs text-forest/75 mb-3">Transfer your total to validate your order, then send proof via WhatsApp:</p>
+          <p class="text-xs text-forest/75 mb-3">Transfer your total to validate your order before Dec 31, then send proof via WhatsApp:</p>
           <div class="bg-cream rounded-xl p-3 text-xs space-y-1">
             <div class="flex justify-between">
               <span class="text-forest/65">Bank:</span>
@@ -548,6 +673,8 @@
   <script>
     const WHATSAPP_NUMBER = '2348109089765';
     const HONEY_PRICE = 5000;
+    // Pre-orders close at the end of December 31, 2026 (23:59:59 WAT)
+    const DEADLINE = new Date('2026-12-31T23:59:59+01:00').getTime();
 
     const selectedSizes = {
       soya: { size: '35cl', price: 2000 },
@@ -558,33 +685,67 @@
     let selectedRating = 5;
     let currentReviewFilter = 'All';
 
+    // Countdown timer
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, DEADLINE - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('cd-days').textContent = pad(d);
+      document.getElementById('cd-hours').textContent = pad(h);
+      document.getElementById('cd-mins').textContent = pad(m);
+      document.getElementById('cd-secs').textContent = pad(s);
+
+      const navCd = document.getElementById('nav-countdown');
+      if (navCd) {
+        navCd.textContent = diff > 0 ? `${d}d ${pad(h)}h ${pad(m)}m left` : 'Closed';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
     const DEFAULT_REVIEWS = [
+      {
+        name: 'Peter',
+        product: 'Pure Coconut Drink',
+        rating: 5,
+        comment: 'One sip was all it took—completely amazed by how rich, fresh, and genuinely homemade this tastes.',
+        date: 'First Taster'
+      },
       {
         name: 'Amina B.',
         product: 'Fresh Soya Milk',
         rating: 5,
-        comment: 'Super thick, creamy, and genuinely fresh. Ordered the 50cl with honey and I am hooked!',
-        date: 'Dec 2026'
-      },
-      {
-        name: 'Chidi O.',
-        product: 'Pure Coconut Drink',
-        rating: 5,
-        comment: 'Rich natural coconut flavor without artificial sweeteners. Delivered cold and right on time.',
-        date: 'Dec 2026'
+        comment: 'Creamy with zero artificial aftertaste. Pairing the 50cl bottle with the raw honey add-on is a game changer.',
+        date: 'Early Taster'
       },
       {
         name: 'Zainab K.',
         product: 'Pure Raw Honey',
         rating: 5,
-        comment: 'Real, thick raw honey. I ordered a bottle for my sister too using the gift option and she loved it.',
-        date: 'Dec 2026'
+        comment: 'Pure, thick honey! Already reserved bottles for my family and a friend for the January 1 batch.',
+        date: 'Early Taster'
       }
     ];
 
     function loadReviews() {
       try {
-        const saved = localStorage.getItem('coco_soya_reviews');
+        const saved = localStorage.getItem('ozioma_peter_reviews');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -597,7 +758,7 @@
 
     function saveReviews() {
       try {
-        localStorage.setItem('coco_soya_reviews', JSON.stringify(reviews));
+        localStorage.setItem('ozioma_peter_reviews', JSON.stringify(reviews));
       } catch (e) {}
     }
 
@@ -686,7 +847,7 @@
 
       if (filtered.length === 0) {
         list.innerHTML = `
-          <div class="col-span-full text-center py-8 text-forest/60 text-sm bg-cream rounded-2xl border border-sand">
+          <div class="col-span-full text-center py-8 text-forest/60 text-sm bg-white rounded-2xl border border-sand">
             No reviews yet for this product. Be the first to share your thoughts!
           </div>
         `;
@@ -694,7 +855,7 @@
       }
 
       list.innerHTML = filtered.map(r => `
-        <div class="bg-cream rounded-2xl p-6 border border-sand flex flex-col justify-between">
+        <div class="bg-white rounded-2xl p-6 border border-sand flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-honey text-sm tracking-tight">${renderStars(r.rating)}</span>
@@ -735,8 +896,7 @@
 
     function selectSize(product, size, price) {
       selectedSizes[product] = { size, price };
-      const buttons = document.querySelectorAll('.size-btn-' + product);
-      buttons.forEach(btn => {
+      document.querySelectorAll('.size-btn-' + product).forEach(btn => {
         if (btn.getAttribute('data-size') === size) {
           btn.classList.add('border-forest', 'bg-forest', 'text-cream');
           btn.classList.remove('border-sand', 'bg-white', 'text-forest');
@@ -788,12 +948,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          id,
-          name: `${productName} (${size})`,
-          price,
-          qty: 1
-        });
+        cart.push({ id, name: `${productName} (${size})`, price, qty: 1 });
       }
 
       if (addHoney) {
@@ -819,12 +974,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          id,
-          name: 'Pure Raw Honey Add-On',
-          price: HONEY_PRICE,
-          qty: 1
-        });
+        cart.push({ id, name: 'Pure Raw Honey Add-On', price: HONEY_PRICE, qty: 1 });
       }
       renderCart();
       if (asGift) {
@@ -865,7 +1015,7 @@
           <div class="text-center py-12 text-forest/55">
             <p class="text-4xl mb-3">&#129371;</p>
             <p class="font-medium text-sm">Your cart is currently empty.</p>
-            <p class="text-xs mt-1">Select a drink from the menu to get started.</p>
+            <p class="text-xs mt-1">Select a drink to reserve your January 1 tasting batch.</p>
           </div>
         `;
         checkoutSection.classList.add('hidden');
@@ -936,7 +1086,7 @@
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
       let messageParts = [
-        'Hello Coco Soya Creamy! I would like to place an order:',
+        'Hello! I would like to reserve my bottles for the January 1 Tasting Batch:',
         '',
         lines,
         '',
@@ -979,7 +1129,7 @@
 
       messageParts.push(
         '',
-        'I understand there is no payment on delivery and payment validates my order.',
+        'I understand there is no payment on delivery and payment validates my order (Pre-orders close Dec 31).',
         'Account: 8088878786 | Opay | Coco Soya Creamy',
         'I am attaching my payment receipt now.'
       );
