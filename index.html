@@ -82,7 +82,7 @@
         Exclusive First Tasting Batch
       </span>
       <span class="text-cream/60 hidden sm:inline">|</span>
-      <span class="text-cream/90">Pre-orders close <strong>Dec 31</strong> &bull; Fresh delivery on <strong>Jan 1</strong></span>
+      <span class="text-cream/90">Serving <strong>Abuja only</strong> for now &bull; Pre-orders close <strong>Dec 31</strong> &bull; Fresh delivery on <strong>Jan 1</strong></span>
       <span id="nav-countdown" class="bg-honey text-forest font-bold px-2 py-0.5 rounded-md text-[11px] ml-1"></span>
     </div>
   </div>
@@ -156,7 +156,7 @@
           </button>
         </div>
         <p class="mt-3 text-xs font-semibold text-soy">
-          &#9200; Pre-orders close December 31 &bull; No payment on delivery (bank transfer validates order)
+          &#128205; Serving Abuja only for now &bull; Pre-orders close December 31 &bull; No payment on delivery
         </p>
       </div>
 
@@ -291,7 +291,7 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-soy">Insider Perk</span>
             <p class="text-sm sm:text-base font-medium text-forest mt-1 leading-relaxed">
-              Everyone who orders in this tasting phase gets an <strong>exclusive VIP invite to our grand relaunch</strong>&mdash;where we&rsquo;ll finally reveal our official brand name and website!
+              Everyone who orders in this tasting phase gets an <strong>exclusive VIP invite to our grand relaunch</strong>&mdash;where we&rsquo;ll finally reveal our official brand name!
             </p>
           </div>
         </div>
@@ -600,7 +600,7 @@
     <div class="p-5 border-b border-sand flex items-center justify-between bg-white">
       <div>
         <h2 class="font-serif text-xl font-bold text-forest">Your Tasting Batch Order</h2>
-        <p class="text-[11px] text-soy font-medium">Delivery: January 1 &bull; VIP Relaunch Invite Included</p>
+        <p class="text-[11px] text-soy font-medium">Abuja Only &bull; Delivery: January 1 &bull; VIP Relaunch Invite Included</p>
       </div>
       <button type="button" onclick="closeCart()" class="p-2 rounded-full hover:bg-sand transition cursor-pointer" aria-label="Close cart">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -630,7 +630,39 @@
         <div class="space-y-3">
           <input type="text" id="cust-name" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
           <input type="tel" id="cust-phone" placeholder="Your Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
-          <textarea id="cust-address" rows="2" placeholder="Delivery Address" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
+          <div id="cust-address-group" class="space-y-3">
+            <select id="cust-location" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
+            <option value="">Select Abuja Location...</option>
+            <option value="Garki (Area 1–11)">Garki (Area 1–11)</option>
+            <option value="Wuse / Wuse II">Wuse / Wuse II</option>
+            <option value="Maitama">Maitama</option>
+            <option value="Asokoro">Asokoro</option>
+            <option value="Central Business District (CBD)">Central Business District (CBD)</option>
+            <option value="Gwarinpa">Gwarinpa</option>
+            <option value="Jabi">Jabi</option>
+            <option value="Utako">Utako</option>
+            <option value="Wuye">Wuye</option>
+            <option value="Life Camp">Life Camp</option>
+            <option value="Kado">Kado</option>
+            <option value="Katampe / Katampe Extension">Katampe / Katampe Extension</option>
+            <option value="Guzape">Guzape</option>
+            <option value="Jahi">Jahi</option>
+            <option value="Lokogoma">Lokogoma</option>
+            <option value="Apo">Apo</option>
+            <option value="Durumi">Durumi</option>
+            <option value="Gudu">Gudu</option>
+            <option value="Kaura">Kaura</option>
+            <option value="Galadimawa">Galadimawa</option>
+            <option value="Lugbe">Lugbe</option>
+            <option value="Kubwa">Kubwa</option>
+            <option value="Dawaki">Dawaki</option>
+            <option value="Kuchingoro">Kuchingoro</option>
+            <option value="Mbora / Citec">Mbora / Citec</option>
+            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba</option>
+            <option value="Other (Abuja)">Other (Abuja)</option>
+            </select>
+            <textarea id="cust-address" rows="2" placeholder="Full Street Address & Landmark (Abuja)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
+          </div>
         </div>
 
         <!-- Gift Recipient Fields -->
@@ -640,7 +672,37 @@
           </h3>
           <input type="text" id="friend-name" placeholder="Friend's Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
           <input type="tel" id="friend-phone" placeholder="Friend's Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
-          <textarea id="friend-address" rows="2" placeholder="Friend's Delivery Address" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
+          <select id="friend-location" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
+            <option value="">Select Abuja Location...</option>
+            <option value="Garki (Area 1–11)">Garki (Area 1–11)</option>
+            <option value="Wuse / Wuse II">Wuse / Wuse II</option>
+            <option value="Maitama">Maitama</option>
+            <option value="Asokoro">Asokoro</option>
+            <option value="Central Business District (CBD)">Central Business District (CBD)</option>
+            <option value="Gwarinpa">Gwarinpa</option>
+            <option value="Jabi">Jabi</option>
+            <option value="Utako">Utako</option>
+            <option value="Wuye">Wuye</option>
+            <option value="Life Camp">Life Camp</option>
+            <option value="Kado">Kado</option>
+            <option value="Katampe / Katampe Extension">Katampe / Katampe Extension</option>
+            <option value="Guzape">Guzape</option>
+            <option value="Jahi">Jahi</option>
+            <option value="Lokogoma">Lokogoma</option>
+            <option value="Apo">Apo</option>
+            <option value="Durumi">Durumi</option>
+            <option value="Gudu">Gudu</option>
+            <option value="Kaura">Kaura</option>
+            <option value="Galadimawa">Galadimawa</option>
+            <option value="Lugbe">Lugbe</option>
+            <option value="Kubwa">Kubwa</option>
+            <option value="Dawaki">Dawaki</option>
+            <option value="Kuchingoro">Kuchingoro</option>
+            <option value="Mbora / Citec">Mbora / Citec</option>
+            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba</option>
+            <option value="Other (Abuja)">Other (Abuja)</option>
+          </select>
+          <textarea id="friend-address" rows="2" placeholder="Friend's Full Street Address & Landmark (Abuja)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
           <textarea id="gift-note" rows="2" placeholder="Personal gift message (optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
         </div>
 
@@ -939,16 +1001,16 @@
       const isGift = document.getElementById('gift-toggle').checked;
       const giftFields = document.getElementById('gift-fields');
       const buyerTitle = document.getElementById('buyer-section-title');
-      const custAddress = document.getElementById('cust-address');
+      const custAddressGroup = document.getElementById('cust-address-group');
 
       if (isGift) {
         giftFields.classList.remove('hidden');
         buyerTitle.textContent = 'Your Details (Sender)';
-        custAddress.classList.add('hidden');
+        custAddressGroup.classList.add('hidden');
       } else {
         giftFields.classList.add('hidden');
         buyerTitle.textContent = 'Your Delivery Details';
-        custAddress.classList.remove('hidden');
+        custAddressGroup.classList.remove('hidden');
       }
     }
 
@@ -995,6 +1057,7 @@
         openCart();
         showToast('Added as a gift for your friend');
       } else {
+        openCart();
         showToast(`${itemName} added to cart`);
       }
     }
@@ -1014,6 +1077,7 @@
         openCart();
         showToast('Honey added as a gift');
       } else if (!silent) {
+        openCart();
         showToast('Pure Honey added to cart');
       }
     }
@@ -1128,11 +1192,12 @@
       if (isGift) {
         const friendName = document.getElementById('friend-name').value.trim();
         const friendPhone = document.getElementById('friend-phone').value.trim();
+        const friendLocation = document.getElementById('friend-location').value;
         const friendAddress = document.getElementById('friend-address').value.trim();
         const giftNote = document.getElementById('gift-note').value.trim();
 
-        if (!friendName || !friendPhone || !friendAddress) {
-          showToast("Please fill in your friend's name, phone, and address");
+        if (!friendName || !friendPhone || !friendLocation || !friendAddress) {
+          showToast("Please fill in your friend's name, phone, Abuja location, and address");
           return;
         }
 
@@ -1141,19 +1206,22 @@
           `*From:* ${name} (${phone})`,
           `*Recipient Name:* ${friendName}`,
           `*Recipient Phone:* ${friendPhone}`,
+          `*Recipient Location:* ${friendLocation}, Abuja`,
           `*Recipient Address:* ${friendAddress}`
         );
         if (giftNote) {
           messageParts.push(`*Gift Note:* ${giftNote}`);
         }
       } else {
-        if (!address) {
-          showToast('Please fill in your delivery address');
+        const location = document.getElementById('cust-location').value;
+        if (!location || !address) {
+          showToast('Please select your Abuja location and enter your full address');
           return;
         }
         messageParts.push(
           `*Name:* ${name}`,
           `*Phone:* ${phone}`,
+          `*Location:* ${location}, Abuja`,
           `*Address:* ${address}`
         );
       }
