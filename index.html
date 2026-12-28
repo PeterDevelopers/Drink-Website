@@ -162,7 +162,7 @@
 
       <div class="bg-sand/70 rounded-3xl p-7 sm:p-9 border border-sand relative">
         <div class="grid grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand animate-float">
+          <a href="#product-soya" class="block bg-white rounded-2xl p-4 shadow-sm border border-sand animate-float hover:border-honey hover:shadow-md transition cursor-pointer">
             <div class="w-full h-28 rounded-xl overflow-hidden mb-3 bg-sand/40">
               <img src="1798464771230.jpg" alt="Fresh Soya Milk" class="w-full h-full object-cover" />
             </div>
@@ -172,8 +172,8 @@
               <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span class="text-forest/60 font-normal" id="hero-rating-soya">5.0</span>
             </div>
-          </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sand mt-6">
+          </a>
+          <a href="#product-coconut" class="block bg-white rounded-2xl p-4 shadow-sm border border-sand mt-6 hover:border-honey hover:shadow-md transition cursor-pointer">
             <div class="w-full h-28 rounded-xl overflow-hidden mb-3 bg-sand/40">
               <img src="1798464653983.jpg" alt="Pure Coconut Drink" class="w-full h-full object-cover" />
             </div>
@@ -183,9 +183,9 @@
               <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span class="text-forest/60 font-normal" id="hero-rating-coconut">5.0</span>
             </div>
-          </div>
+          </a>
         </div>
-        <div class="mt-4 bg-honeyLight rounded-2xl p-4 border border-honey/30 flex items-center justify-between">
+        <a href="#product-honey" class="mt-4 bg-honeyLight rounded-2xl p-4 border border-honey/30 flex items-center justify-between hover:border-honey hover:shadow-md transition cursor-pointer">
           <div class="flex items-center gap-3">
             <span class="text-2xl">&#127855;</span>
             <div>
@@ -194,7 +194,7 @@
             </div>
           </div>
           <span class="font-bold text-forest text-sm">&#8358;5,000</span>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -317,7 +317,7 @@
 
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Product 1: Soya Milk -->
-        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
+        <div id="product-soya" class="scroll-mt-24 drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-48 rounded-2xl overflow-hidden bg-sand/70 mb-5">
               <img src="1798464771230.jpg" alt="Fresh Soya Milk" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
@@ -378,7 +378,7 @@
         </div>
 
         <!-- Product 2: Coconut Drink -->
-        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
+        <div id="product-coconut" class="scroll-mt-24 drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-48 rounded-2xl overflow-hidden bg-sand/70 mb-5">
               <img src="1798464653983.jpg" alt="Pure Coconut Drink" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
@@ -426,7 +426,7 @@
         </div>
 
         <!-- Product 3: Standalone Honey -->
-        <div class="drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
+        <div id="product-honey" class="scroll-mt-24 drink-card bg-cream rounded-3xl p-6 border border-sand flex flex-col justify-between reveal">
           <div>
             <div class="w-full h-48 rounded-2xl overflow-hidden bg-sand/70 mb-5">
               <img src="honey.jpg" alt="Pure Coconut Drink" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
@@ -808,7 +808,7 @@
         name: 'Amina B.',
         product: 'Fresh Soya Milk',
         rating: 5,
-        comment: 'Creamy with zero artificial aftertaste.',
+        comment: 'Creamy with zero artificial aftertaste. Pairing the 50cl bottle with the raw honey add-on is a game changer.',
         date: 'Early Taster'
       },
       {
