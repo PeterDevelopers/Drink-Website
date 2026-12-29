@@ -82,7 +82,7 @@
         Exclusive First Tasting Batch
       </span>
       <span class="text-cream/60 hidden sm:inline">|</span>
-      <span class="text-cream/90">Serving <strong>Abuja only</strong> for now &bull; Pre-orders close <strong>Dec 31</strong> &bull; Fresh delivery on <strong>Jan 1</strong></span>
+      <span class="text-cream/90">Serving <strong>Abuja only</strong> &bull; <strong>&#8358;2,000</strong> doorstep delivery (Free on orders <strong>&#8358;100,000+</strong>) &bull; Pre-orders close <strong>Dec 31</strong></span>
       <span id="nav-countdown" class="bg-honey text-forest font-bold px-2 py-0.5 rounded-md text-[11px] ml-1"></span>
     </div>
   </div>
@@ -600,7 +600,7 @@
     <div class="p-5 border-b border-sand flex items-center justify-between bg-white">
       <div>
         <h2 class="font-serif text-xl font-bold text-forest">Your Tasting Batch Order</h2>
-        <p class="text-[11px] text-soy font-medium">Abuja Only &bull; Delivery: January 1 &bull; VIP Relaunch Invite Included</p>
+        <p class="text-[11px] text-soy font-medium">Abuja Only &bull; &#8358;2,000 Delivery (Free at &#8358;100,000+) &bull; Delivery: Jan 1</p>
       </div>
       <button type="button" onclick="closeCart()" class="p-2 rounded-full hover:bg-sand transition cursor-pointer" aria-label="Close cart">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -631,7 +631,7 @@
           <input type="text" id="cust-name" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
           <input type="tel" id="cust-phone" placeholder="Your Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
           <div id="cust-address-group" class="space-y-3">
-            <select id="cust-location" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
+            <select id="cust-location" onchange="renderCart()" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
             <option value="">Select Abuja Location...</option>
             <option value="Garki (Area 1–11)">Garki (Area 1–11)</option>
             <option value="Wuse / Wuse II">Wuse / Wuse II</option>
@@ -658,8 +658,8 @@
             <option value="Dawaki">Dawaki</option>
             <option value="Kuchingoro">Kuchingoro</option>
             <option value="Mbora / Citec">Mbora / Citec</option>
-            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba</option>
-            <option value="Other (Abuja)">Other (Abuja)</option>
+            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba (Min ₦50,000)</option>
+            <option value="Other (Abuja)">Other (Abuja) (Min ₦50,000)</option>
             </select>
             <textarea id="cust-address" rows="2" placeholder="Full Street Address & Landmark (Abuja)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
           </div>
@@ -672,7 +672,7 @@
           </h3>
           <input type="text" id="friend-name" placeholder="Friend's Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
           <input type="tel" id="friend-phone" placeholder="Friend's Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest" />
-          <select id="friend-location" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
+          <select id="friend-location" onchange="renderCart()" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest">
             <option value="">Select Abuja Location...</option>
             <option value="Garki (Area 1–11)">Garki (Area 1–11)</option>
             <option value="Wuse / Wuse II">Wuse / Wuse II</option>
@@ -699,8 +699,8 @@
             <option value="Dawaki">Dawaki</option>
             <option value="Kuchingoro">Kuchingoro</option>
             <option value="Mbora / Citec">Mbora / Citec</option>
-            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba</option>
-            <option value="Other (Abuja)">Other (Abuja)</option>
+            <option value="Karu / Nyanya / Mararaba">Karu / Nyanya / Mararaba (Min ₦50,000)</option>
+            <option value="Other (Abuja)">Other (Abuja) (Min ₦50,000)</option>
           </select>
           <textarea id="friend-address" rows="2" placeholder="Friend's Full Street Address & Landmark (Abuja)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
           <textarea id="gift-note" rows="2" placeholder="Personal gift message (optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-forest"></textarea>
@@ -734,8 +734,20 @@
     </div>
 
     <div class="p-5 bg-white border-t border-sand">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-sm font-medium text-forest/75">Total Amount</span>
+      <div id="min-order-note" class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg mb-2 bg-red-50 text-red-700 border border-red-200"></div>
+      <div id="delivery-promo-note" class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg mb-3"></div>
+      <div class="space-y-1.5 mb-3 text-sm">
+        <div class="flex items-center justify-between text-forest/75">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-display">&#8358;0</span>
+        </div>
+        <div class="flex items-center justify-between text-forest/75">
+          <span>Doorstep Delivery</span>
+          <span id="cart-delivery-display">&#8358;0</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mb-4 pt-2 border-t border-sand">
+        <span class="text-sm font-bold text-forest">Total Amount</span>
         <span id="cart-total-display" class="text-xl font-bold text-forest">&#8358;0</span>
       </div>
       <button type="button" id="whatsapp-checkout-btn" onclick="sendOrderToWhatsApp()" disabled class="w-full bg-forest text-cream py-3.5 rounded-xl font-bold text-sm hover:bg-forestLight transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
@@ -752,6 +764,10 @@
   <script>
     const WHATSAPP_NUMBER = '2349023723459';
     const HONEY_PRICE = 5000;
+    const DELIVERY_FEE = 2000;
+    const FREE_DELIVERY_THRESHOLD = 100000;
+    const DISTANT_LOCATIONS = ['Karu / Nyanya / Mararaba', 'Other (Abuja)'];
+    const DISTANT_MIN_ORDER = 50000;
     const DEADLINE = new Date('2026-12-31T23:59:59+01:00').getTime();
 
     const selectedSizes = {
@@ -1012,6 +1028,7 @@
         buyerTitle.textContent = 'Your Delivery Details';
         custAddressGroup.classList.remove('hidden');
       }
+      renderCart();
     }
 
     function startGiftOrder() {
@@ -1095,15 +1112,52 @@
     function renderCart() {
       const container = document.getElementById('cart-items-container');
       const countBadge = document.getElementById('cart-count-badge');
+      const subtotalDisplay = document.getElementById('cart-subtotal-display');
+      const deliveryDisplay = document.getElementById('cart-delivery-display');
+      const promoNote = document.getElementById('delivery-promo-note');
       const totalDisplay = document.getElementById('cart-total-display');
       const checkoutSection = document.getElementById('checkout-form-section');
       const checkoutBtn = document.getElementById('whatsapp-checkout-btn');
 
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE);
+      const totalAmount = subtotal + deliveryFee;
 
       countBadge.textContent = totalItems;
+      subtotalDisplay.textContent = formatNaira(subtotal);
+      deliveryDisplay.textContent = (subtotal > 0 && deliveryFee === 0) ? 'FREE' : formatNaira(deliveryFee);
+      deliveryDisplay.className = (subtotal > 0 && deliveryFee === 0) ? 'font-bold text-forest' : '';
       totalDisplay.textContent = formatNaira(totalAmount);
+
+      if (subtotal === 0) {
+        promoNote.classList.add('hidden');
+      } else if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+        promoNote.classList.remove('hidden');
+        promoNote.className = 'text-[11px] font-semibold px-3 py-1.5 rounded-lg mb-3 bg-honeyLight text-forest border border-honey/40';
+        promoNote.textContent = '🎉 You unlocked FREE doorstep delivery!';
+      } else {
+        const remaining = FREE_DELIVERY_THRESHOLD - subtotal;
+        promoNote.classList.remove('hidden');
+        promoNote.className = 'text-[11px] font-semibold px-3 py-1.5 rounded-lg mb-3 bg-cream text-soy border border-sand';
+        promoNote.textContent = `Add ${formatNaira(remaining)} more for FREE doorstep delivery.`;
+      }
+
+      const minOrderNote = document.getElementById('min-order-note');
+      const isGift = document.getElementById('gift-toggle')?.checked || false;
+      const activeLocation = isGift
+        ? (document.getElementById('friend-location')?.value || '')
+        : (document.getElementById('cust-location')?.value || '');
+      const isDistant = DISTANT_LOCATIONS.includes(activeLocation);
+      const belowDistantMin = isDistant && subtotal > 0 && subtotal < DISTANT_MIN_ORDER;
+
+      if (belowDistantMin) {
+        const needed = DISTANT_MIN_ORDER - subtotal;
+        minOrderNote.classList.remove('hidden');
+        minOrderNote.textContent = `Minimum order for ${activeLocation} is ${formatNaira(DISTANT_MIN_ORDER)}. Add ${formatNaira(needed)} more to checkout.`;
+      } else {
+        minOrderNote.classList.add('hidden');
+      }
 
       if (cart.length === 0) {
         container.innerHTML = `
@@ -1119,7 +1173,7 @@
       }
 
       checkoutSection.classList.remove('hidden');
-      checkoutBtn.disabled = false;
+      checkoutBtn.disabled = belowDistantMin;
 
       container.innerHTML = cart.map(item => `
         <div class="bg-white rounded-2xl p-4 border border-sand flex items-center justify-between gap-3">
@@ -1178,13 +1232,17 @@
       }
 
       const lines = cart.map(item => `• ${item.qty}x ${item.name} = ${formatNaira(item.price * item.qty)}`).join('\n');
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const total = subtotal + deliveryFee;
 
       let messageParts = [
         'Hello! I would like to reserve my bottles for the January 1 Tasting Batch:',
         '',
         lines,
         '',
+        `*Subtotal:* ${formatNaira(subtotal)}`,
+        `*Doorstep Delivery:* ${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}`,
         `*Total:* ${formatNaira(total)}`,
         ''
       ];
@@ -1198,6 +1256,10 @@
 
         if (!friendName || !friendPhone || !friendLocation || !friendAddress) {
           showToast("Please fill in your friend's name, phone, Abuja location, and address");
+          return;
+        }
+        if (DISTANT_LOCATIONS.includes(friendLocation) && subtotal < DISTANT_MIN_ORDER) {
+          showToast(`Minimum order for ${friendLocation} is ${formatNaira(DISTANT_MIN_ORDER)}`);
           return;
         }
 
@@ -1216,6 +1278,10 @@
         const location = document.getElementById('cust-location').value;
         if (!location || !address) {
           showToast('Please select your Abuja location and enter your full address');
+          return;
+        }
+        if (DISTANT_LOCATIONS.includes(location) && subtotal < DISTANT_MIN_ORDER) {
+          showToast(`Minimum order for ${location} is ${formatNaira(DISTANT_MIN_ORDER)}`);
           return;
         }
         messageParts.push(
